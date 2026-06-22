@@ -1,0 +1,16 @@
+:root {
+  /* Color Palette */
+  --primary-color: #ff0000;
+  --text-color: #333333;
+  --text-muted: #666666;
+  --bg-white: #ffffff;
+  --bg-gray: #f9f9f9;
+  --border-color: #e0e0e0;
+
+  /* Spacing & Layout */
+  --container-width: 1200px;
+  --header-height: 80px;
+
+  /* Font */
+  --font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}

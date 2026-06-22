@@ -1,0 +1,264 @@
+@import url("variables.css");
+
+body {
+  font-family: var(--font-family);
+  color: var(--text-color);
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 30px;
+}
+
+/* Header & Navbar */
+.header {
+  min-height: var(--header-height);
+  background: var(--bg-white);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0 8px;
+}
+
+.logo img {
+  height: 40px;
+}
+
+.desktop-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 36px;
+  margin: 0;
+  padding: 0;
+}
+
+.desktop-nav ul li {
+  position: relative;
+}
+
+/* Navigasi dibuat lebih tebal (Bold) */
+.desktop-nav a {
+  text-decoration: none;
+  color: var(--text-color);
+  font-weight: 700;
+  position: relative;
+  transition:
+    color 0.2s,
+    font-weight 0.2s;
+}
+
+.desktop-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: var(--text-color);
+  transition: width 0.2s ease;
+}
+
+.desktop-nav a:hover,
+.desktop-nav a:focus {
+  color: var(--primary-color) !important;
+  font-weight: 800;
+}
+
+.desktop-nav a.btn-contact:hover,
+.desktop-nav a.btn-contact:focus {
+  color: #ffffff !important;
+}
+
+.desktop-nav a:hover::after,
+.desktop-nav a:focus::after {
+  width: 0;
+}
+
+/* --- MEGA MENU --- */
+.header-show {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100vw;
+  background: #fff;
+  padding: 30px 0;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+  z-index: 999;
+  border-top: 1px solid #eee;
+}
+
+.has-megamenu {
+  position: static !important;
+}
+.header-show.is-active {
+  display: block !important;
+}
+
+.header-dl {
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.header-item {
+  flex: 0 0 auto;
+  min-width: 180px;
+}
+
+.header-title a {
+  font-size: 16px;
+  font-weight: 800; /* Extra bold untuk judul */
+  color: #000 !important;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.header-dd dl {
+  padding: 0;
+  margin: 0;
+}
+.header-dd dd {
+  margin: 8px 0;
+}
+.header-dd dd a {
+  color: #444 !important;
+  font-size: 14px;
+}
+.header-dd dd a:hover {
+  color: #ff0000 !important;
+}
+
+/* --- SEARCH BAR (Underline style) --- */
+.header-search form {
+  display: flex;
+  align-items: center;
+  border: none;
+  border-bottom: 1px solid #ccc; /* Border bawah saja */
+  padding: 5px 0;
+}
+
+.header-search input {
+  border: none;
+  outline: none;
+  padding: 5px;
+  background: transparent;
+}
+
+.header-search button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>');
+  background-repeat: no-repeat;
+  width: 20px;
+  height: 20px;
+}
+
+/* --- BUTTON & SIDEBAR --- */
+.btn-contact {
+  background-color: #ff0000 !important;
+  color: #ffffff !important;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-weight: 700;
+  transition:
+    background-color 0.2s ease,
+    font-weight 0.2s ease;
+}
+.btn-contact:hover {
+  background-color: #cc0000 !important;
+  color: #ffffff !important;
+  font-weight: 800;
+}
+
+.nav-dropdown-category {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 340px;
+  max-height: 100vh;
+  height: 100vh;
+  background: #fff;
+  z-index: 1000;
+  border-right: 1px solid #ddd;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.08);
+  padding: 28px 28px 40px;
+  box-sizing: border-box;
+  display: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.nav-dropdown-category::-webkit-scrollbar {
+  width: 6px;
+}
+.nav-dropdown-category::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 3px;
+}
+.nav-dropdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 26px;
+}
+.nav-dropdown-list a {
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-block;
+  padding: 10px 0;
+  position: relative;
+  transition:
+    color 0.2s ease,
+    font-weight 0.2s ease;
+}
+.nav-dropdown-list a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background: #111;
+  transition: width 0.2s ease;
+}
+.nav-dropdown-list a:hover {
+  color: #111;
+  font-weight: 700;
+}
+.nav-dropdown-list a:hover::after {
+  width: 100%;
+}
+.item-li,
+.item-li-list-all {
+  border: none;
+  padding-bottom: 0;
+}
+.item-li:last-of-type {
+  margin-bottom: 38px;
+}
+.Close {
+  cursor: pointer;
+  font-weight: bold;
+  margin-bottom: 34px;
+}
+.contact-nav {
+  margin-top: 0;
+  padding-top: 28px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
